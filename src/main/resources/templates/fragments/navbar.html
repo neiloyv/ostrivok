@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark" th:fragment="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Островок</a>
+        <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" th:href="@{/news}">Новости</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/gallery}">Фотогалерея</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/teachers}">Педагоги</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/classes}">Занятия</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/about}">Про нас</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-outline-light btn-sm"
+                   th:href="@{/admin}"
+                   sec:authorize="hasAnyRole('ADMIN', 'SUB_ADMIN')">
+                    Панель администратора
+                </a>
+
+                <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-2">
+                    <span class="text-white-50">Пользователь: <strong sec:authentication="name"></strong></span>
+                    <form th:action="@{/logout}" method="post" class="mb-0">
+                        <button class="btn btn-light btn-sm" type="submit">Выйти</button>
+                    </form>
+                </div>
+
+                <a class="btn btn-light btn-sm"
+                   th:href="@{/login}"
+                   sec:authorize="!isAuthenticated()">
+                    Вход
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
